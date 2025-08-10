@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 400px;
+            min-height: 500px;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            background: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+            font-size: 12px;
+        }
+
+        .content {
+            padding: 15px;
+        }
+
+        .action-section {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .action-section h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .action-buttons {
+            display: grid;
+            gap: 8px;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .btn.secondary {
+            background: #95a5a6;
+        }
+
+        .btn.secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .btn.success {
+            background: #27ae60;
+        }
+
+        .btn.success:hover {
+            background: #229954;
+        }
+
+        .btn.warning {
+            background: #f39c12;
+        }
+
+        .btn.warning:hover {
+            background: #e67e22;
+        }
+
+        .options {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .option-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .option-row label {
+            font-size: 12px;
+            color: #34495e;
+        }
+
+        .option-row input[type="checkbox"] {
+            transform: scale(1.1);
+        }
+
+        .option-row input[type="number"], .option-row select {
+            width: 80px;
+            padding: 4px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .status {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .status-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .status-label {
+            color: #7f8c8d;
+        }
+
+        .status-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .export-section {
+            display: none;
+        }
+
+        .export-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .results h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card {
+            background: #ecf0f1;
+            padding: 8px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2980b9;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #7f8c8d;
+            margin-top: 2px;
+        }
+
+        .test-tools {
+            margin-top: 10px;
+        }
+
+        .test-group {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .test-group:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .test-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #34495e;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .input-group input[type="text"],
+        .input-group select,
+        .select-container select {
+            flex: 1;
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            background: white;
+            max-width: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .input-group select option,
+        .select-container select option {
+            font-size: 11px;
+            padding: 4px 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 300px;
+        }
+
+        .select-container {
+            margin-bottom: 8px;
+        }
+
+        .test-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-group input[type="text"]:focus,
+        .input-group select:focus,
+        .select-container select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .input-group .btn,
+        .test-buttons .btn {
+            flex-shrink: 0;
+            min-width: 80px;
+            padding: 8px 12px;
+            font-size: 11px;
+        }
+
+        .test-buttons .copy-btn {
+            min-width: 90px !important;
+            padding: 8px 12px !important;
+            font-size: 11px;
+            background: #95a5a6 !important;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            color: white;
+            transition: background 0.2s;
+        }
+
+        .test-buttons .copy-btn:hover:not(:disabled) {
+            background: #7f8c8d !important;
+        }
+
+        .test-buttons .copy-btn:disabled {
+            background: #bdc3c7 !important;
+            cursor: not-allowed;
+        }
+
+        .test-buttons .copy-btn.copied {
+            background: #27ae60 !important;
+            animation: copySuccess 0.3s ease;
+        }
+
+        @keyframes copySuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .test-result {
+            margin-top: 8px;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            min-height: 20px;
+            border: 1px solid transparent;
+        }
+
+        .test-result.success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+
+        .test-result.error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .test-result.info {
+            background: #cce7ff;
+            border-color: #b3d9ff;
+            color: #004085;
+        }
+
+        .test-actions {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .found-elements {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .found-elements label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #34495e;
+        }
+
+        .element-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .element-btn {
+            background: #e8f4f8;
+            border: 1px solid #3498db;
+            color: #2980b9;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .element-btn:hover {
+            background: #d6eef7;
+        }
+
+        .element-btn.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .selector-alternatives {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .selector-alternatives h4 {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .alternatives-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .selector-option {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 8px;
+            gap: 8px;
+        }
+
+        .reliability {
+            font-size: 12px;
+            color: #f39c12;
+            min-width: 60px;
+            flex-shrink: 0;
+        }
+
+        .selector-option code {
+            flex: 1;
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 4px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+
+        .copy-selector {
+            background: #95a5a6;
+            border: none;
+            color: white;
+            padding: 4px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .copy-selector:hover {
+            background: #7f8c8d;
+        }
+
+        .copy-selector.copied {
+            background: #27ae60;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 11px;
+            color: #95a5a6;
+            border-top: 1px solid #ecf0f1;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔍 Element Collector</h1>
+        <p>Analyze and collect page elements</p>
+    </div>
+
+    <div class="content">
+        <!-- Current Page Status -->
+        <div class="status">
+            <h3>Current Page</h3>
+            <div class="status-item">
+                <span class="status-label">URL:</span>
+                <span class="status-value" id="currentUrl">Loading...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Title:</span>
+                <span class="status-value" id="currentTitle">Loading...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Status:</span>
+                <span class="status-value" id="collectorStatus">Checking...</span>
+            </div>
+        </div>
+
+        <!-- Analysis Actions -->
+        <div class="action-section">
+            <h3>🔍 Element Analysis</h3>
+            <div class="action-buttons">
+                <button class="btn" id="analyzeBtn">
+                    <span>📊</span> Analyze All Elements
+                </button>
+            </div>
+
+            <div class="options">
+                <div class="option-row">
+                    <label>Include hidden elements:</label>
+                    <input type="checkbox" id="includeHidden">
+                </div>
+                <div class="option-row">
+                    <label>Include positions:</label>
+                    <input type="checkbox" id="includePosition">
+                </div>
+                <div class="option-row">
+                    <label>👁️ Viewport only:</label>
+                    <input type="checkbox" id="viewportOnly">
+                </div>
+                <div class="option-row">
+                    <label>Max elements:</label>
+                    <input type="number" id="maxElements" value="1000" min="100" max="5000">
+                </div>
+            </div>
+        </div>
+
+        <!-- Testing Tools -->
+        <div class="action-section">
+            <h3>🧪 Testing Tools</h3>
+            <div class="test-tools">
+                <div class="test-group">
+                    <label for="testSelector">Test CSS Selector:</label>
+                    <div class="input-group">
+                        <input type="text" id="testSelector" placeholder="Enter CSS selector (e.g., .result h3 a)">
+                        <button class="btn secondary" id="testQueryBtn">Test Query</button>
+                    </div>
+                    <div id="queryResult" class="test-result"></div>
+                    
+                    <!-- Found Elements Selection -->
+                    <div id="foundElementsSection" class="found-elements" style="display: none;">
+                        <label>Found Elements (click to generate alternative selectors):</label>
+                        <div id="foundElementButtons" class="element-buttons">
+                            <!-- Dynamic buttons will be inserted here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Alternative Selectors Display -->
+                    <div id="selectorAlternatives" class="selector-alternatives" style="display: none;">
+                        <h4>Alternative Selectors:</h4>
+                        <div id="alternativesList" class="alternatives-list">
+                            <!-- Alternative selectors will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="test-group">
+                    <label for="elementList">Test Element Interaction:</label>
+                    <div class="select-container">
+                        <select id="elementList" disabled>
+                            <option value="">Select element to test...</option>
+                        </select>
+                    </div>
+                    <div class="test-buttons">
+                        <button class="btn secondary" id="previewBtn" disabled>👁️ Preview</button>
+                        <button class="btn secondary" id="testClickBtn" disabled>Test Click</button>
+                        <button class="btn copy-btn" id="copySelectedBtn" disabled title="Copy selector">📋 Copy</button>
+                    </div>
+                    <div id="clickResult" class="test-result"></div>
+                </div>
+                
+                <div class="test-actions">
+                    <button class="btn secondary" id="clearHighlightsBtn" disabled>Clear Highlights</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Actions -->
+        <div class="action-section export-section" id="exportSection">
+            <h3>💾 Export Results</h3>
+            <div class="action-buttons">
+                <button class="btn success" id="exportBtn">
+                    <span>📁</span> Export Analysis
+                </button>
+            </div>
+            <div class="export-options">
+                <button class="btn secondary" id="exportJson">JSON</button>
+                <button class="btn secondary" id="exportCsv">CSV</button>
+                <button class="btn secondary" id="exportHtml">HTML</button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <span id="loadingText">Analyzing elements...</span>
+        </div>
+
+        <!-- Results Display -->
+        <div class="results" id="results">
+            <h3>📊 Analysis Results</h3>
+            <div class="result-stats" id="resultStats">
+                <!-- Stats will be populated here -->
+            </div>
+            <div class="action-buttons">
+                <button class="btn secondary" id="viewDetailsBtn">View Details</button>
+                <button class="btn secondary" id="clearResultsBtn">Clear Results</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Element Collector Extension v1.0.0</p>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

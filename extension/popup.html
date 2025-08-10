@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chrome-Python Bridge</title>
+  <style>
+    body {
+      width: 300px;
+      min-height: 400px;
+      padding: 0;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+    }
+    
+    .status {
+      margin: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .status.connected {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .status.disconnected {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .status-icon {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+    
+    .section {
+      margin: 20px;
+    }
+    
+    .section h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 10px 0;
+      color: #333;
+    }
+    
+    .test-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #667eea;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    button:hover {
+      background-color: #5a67d8;
+      transform: translateY(-1px);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    button:disabled {
+      background-color: #cbd5e0;
+      cursor: not-allowed;
+    }
+    
+    .log {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f7fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Monaco', 'Consolas', monospace;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    
+    .log-entry {
+      margin: 2px 0;
+      padding: 2px 0;
+    }
+    
+    .log-entry.success {
+      color: #22c55e;
+    }
+    
+    .log-entry.error {
+      color: #ef4444;
+    }
+    
+    .tab-info {
+      font-size: 12px;
+      color: #718096;
+      padding: 10px 20px;
+      background-color: #f7fafc;
+      border-top: 1px solid #e2e8f0;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Chrome-Python Bridge</h1>
+  </div>
+  
+  <div id="status" class="status disconnected">
+    <div class="status-icon"></div>
+    <span id="status-text">Checking connection...</span>
+  </div>
+  
+  <div class="section">
+    <h3>Quick Tests</h3>
+    <div class="test-buttons">
+      <button id="test-connection">Test Connection</button>
+      <button id="test-click">Test Click</button>
+      <button id="test-type">Test Type</button>
+      <button id="test-get-text">Test Get Text</button>
+      <button id="test-execute-script">Test Execute Script</button>
+    </div>
+  </div>
+  
+  <div class="section">
+    <div class="log" id="log">
+      <div class="log-entry">Ready for testing...</div>
+    </div>
+  </div>
+  
+  <div class="tab-info" id="tab-info">
+    Loading tab info...
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
